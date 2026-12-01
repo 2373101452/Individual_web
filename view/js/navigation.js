@@ -6,7 +6,7 @@
   var path=location.pathname;
   var fallback=path.indexOf('/menu/')!==-1&&!path.endsWith('/menu/index.html')?menu:home;
   if(path.endsWith('/index.html')&&path.indexOf('/menu/')===-1)fallback=menu;
-  if(document.querySelector(".menu-list")){document.body.classList.add("menu-home");document.querySelectorAll("a.header-back").forEach(function(a){a.remove();});return;}
+  if(document.querySelector(".menu-list, .showroom")){document.body.classList.add("menu-home");document.querySelectorAll("a.header-back").forEach(function(a){a.remove();});return;}
   var header=document.querySelector('.app-header, .play-header, .navbar');
   document.querySelectorAll('a.header-back, .play-header > a').forEach(function(a){a.remove();});
   var back=document.createElement('a');back.className='page-back';back.href=fallback;back.setAttribute('aria-label','返回上一页');back.textContent='← 返回';
@@ -15,3 +15,4 @@
   });
   if(header){header.insertBefore(back,header.firstChild);}else{var bar=document.createElement('div');bar.className='page-back-bar';bar.appendChild(back);document.body.insertBefore(bar,document.body.firstChild);}
 })();
+

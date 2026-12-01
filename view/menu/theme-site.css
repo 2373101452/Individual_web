@@ -39,3 +39,114 @@ body:has(#postcard-dialog[open]){overflow:hidden}
  footer>*{min-width:0;overflow-wrap:anywhere}
 }
 @media(max-width:360px){.wordmark-symbol{display:none}.site-header{padding-inline:5%}.weather-switch button{padding-inline:7px}}
+/* Keep the postcard imagery dominant; echo the site's evergreen controls. */
+.weather-switch button.active,.hero-cta { background:#d5edbb; color:#183c31; }
+.scene,.friend-mini,.route-map,.station-detail { border-radius:14px; }
+.scene:focus-visible,.station:focus-visible { outline:3px solid #d8ac63; outline-offset:3px; }
+
+/* Cinematic cover and a spread of illustrated viewing notes. */
+.hero-copy h1 { font-size:clamp(76px,11vw,166px); line-height:1.05; letter-spacing:.08em; margin:10px 0 24px; }
+.hero-copy .japanese { letter-spacing:.4em; }
+.hero-copy .hero-cta { border-radius:40px; }
+.hero-stamp { display:none; }
+.forest-air { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:2; }
+.forest-air i { position:absolute; left:var(--x); top:var(--y); width:10px; height:5px; border-radius:0 80%; background:#dadb8b; animation:leaf-air 9s var(--delay) linear infinite; }
+@keyframes leaf-air { 0%{transform:translate(-22px,24px) rotate(0);opacity:0} 25%,65%{opacity:.65} 100%{transform:translate(70px,-42px) rotate(150deg);opacity:0} }
+body[data-weather=rain] .forest-air { display:none; }
+body[data-weather=night] .forest-air i { width:3px; height:3px; border-radius:50%; background:#fff2a1; box-shadow:0 0 8px 2px #eac765; animation-duration:5s; }
+body[data-weather=night] .hero-image { filter:brightness(.88); }
+.film-desk { background:#142e29; color:#f4edd9; padding:clamp(32px,6vw,90px) 5%; }
+.desk-layout { max-width:1180px; margin:auto; display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(24px,5vw,70px); align-items:center; }
+.desk-photo { margin:0; min-width:0; }
+.desk-photo img { border-radius:4px; width:100%; height:auto; }
+.desk-photo figcaption,.desk-credits dt { color:#bacaba; font-size:12px; margin:10px 0; }
+.desk-notes { min-width:0; }
+.desk-notes>p,.desk-notes details p { line-height:1.85; color:#cedacf; font-size:14px; }
+.desk-notes details { border-top:1px solid #52665a; }
+.desk-notes summary { padding:14px 0; cursor:pointer; font-size:15px; }
+.desk-notes details p { margin:0 0 16px; }
+.desk-credits { display:flex; flex-wrap:wrap; gap:10px 24px; }
+.desk-credits dd { margin:0; }
+.desk-notes>a { font-size:12px; text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:760px){.desk-layout{grid-template-columns:minmax(0,1fr)}.desk-notes summary{font-size:14px}.forest-air i:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.forest-air{display:none}}
+
+
+.sound-grove{background:#132a26;color:#eee9d2;padding:clamp(24px,5vw,70px) max(5%,calc((100% - 1160px)/2))}
+.grove-head,.umbrella-control,.phrase{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.sound-grove button{border:1px solid #738678;background:transparent;color:inherit;border-radius:40px;padding:9px 15px;min-height:42px}
+.sound-grove button:disabled{opacity:.4}
+.rain-stage{position:relative;overflow:hidden;margin:20px 0 12px;height:clamp(235px,32vw,380px);border-radius:12px;background:linear-gradient(0deg,#0b2328b3,transparent 50%),url('assets/totoro/totoro030.jpg') center 43%/cover;touch-action:pan-y}
+.rain-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.grove-sign{position:absolute;left:16px;top:16px;writing-mode:vertical-rl;padding:12px 6px;background:#e7dcbc;color:#30483c;letter-spacing:.2em;pointer-events:none}
+.umbrella-control{justify-content:center;font-size:13px;color:#cedacb}.umbrella-control input{width:min(45%,320px);accent-color:#e0b785}
+.instrument{margin-top:28px;padding:clamp(18px,3vw,36px);color:#2f4134;background:#e9e4cd;border-radius:14px;display:grid;grid-template-columns:1fr 1.3fr;gap:18px;align-items:center}
+.instrument h3{font:600 clamp(25px,3vw,38px) var(--serif);margin:0}.instrument p{font-size:14px;line-height:1.65}
+.ocarina{display:flex;justify-content:center;position:relative;padding:18px 12px;background:linear-gradient(160deg,#b06440,#894931 65%,#663723);border-radius:54% 38% 49% 36%;box-shadow:inset 0 -4px 10px #61361e70}
+.ocarina:before{content:'';position:absolute;left:16%;top:-13px;width:45px;height:28px;transform:rotate(-27deg);background:#a86140;border-radius:6px}
+.ocarina button{position:relative;border:0;padding:7px;color:#fff2d3;font-size:12px;min-width:38px}.ocarina i{background:#35251c;border-radius:50%;display:block;width:16px;height:16px;margin:0 auto 3px;box-shadow:1px 2px 2px #d19868}
+.ocarina .sounding i{background:#ffd88d;box-shadow:0 0 12px #ffda84}
+.phrase{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap;border-top:1px solid #c4c6ac;padding-top:14px}.phrase output{flex:1;font-size:13px;min-width:120px}
+@media(max-width:650px){.instrument{grid-template-columns:minmax(0,1fr)}.phrase{gap:8px}.grove-head h2{font-size:27px}}
+
+/* The key hit areas sit directly over the glazed instrument. */
+.instrument{background:radial-gradient(ellipse at 72% 45%,#fbf8e8,#e3e3cd);border:1px solid #cbcbb4}
+.instrument .ocarina{position:relative;width:min(100%,460px);aspect-ratio:420/208;margin:auto;padding:0;background:transparent url("assets/celadon-ocarina.svg") center/contain no-repeat;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 6px #394d3829)}
+.instrument .ocarina:before,.ocarina .mouthpiece{display:none}
+.instrument .ocarina button{position:absolute;left:var(--key-x);top:var(--key-y);transform:translate(-50%,-50%);display:grid;place-items:center;align-content:center;gap:3px;width:13%;min-width:0;min-height:44px;padding:0;border:0;background:transparent;color:#142f26;font-size:11px;font-weight:650}
+.ocarina button:nth-of-type(1){--key-x:26%;--key-y:59%}.ocarina button:nth-of-type(2){--key-x:39%;--key-y:51%}.ocarina button:nth-of-type(3){--key-x:50%;--key-y:66%}.ocarina button:nth-of-type(4){--key-x:59%;--key-y:47%}.ocarina button:nth-of-type(5){--key-x:70%;--key-y:60%}
+.instrument .ocarina i{width:clamp(13px,2vw,21px);height:clamp(12px,1.8vw,18px);border-radius:50%;margin:0;background:radial-gradient(ellipse at 65% 84%,#415c50,#132c23 64%);box-shadow:0 1.6px 1px #cedccb,inset 0 2px 3px #14271c;transition:box-shadow .12s}
+.instrument .ocarina .sounding i{background:#e9d090;box-shadow:0 0 0 3px #f2dc9d75,0 0 16px #f5d582}
+.rain-stage{border:1px solid #698275;box-shadow:inset 0 -20px 55px #09211d55}
+.umbrella-control{gap:12px;letter-spacing:.04em}
+@media(max-width:650px){.instrument{gap:12px}.instrument .ocarina{max-width:370px}.instrument .ocarina button{font-size:10px}}
+
+.still-wall{padding-block:clamp(35px,6vw,80px)}.film-mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(110px,12vw,175px);gap:10px;margin-top:20px;grid-auto-flow:dense}
+.film-cut{position:relative;grid-column:span 2;border:0;padding:0;overflow:hidden;border-radius:4px}.film-cut:first-child{grid-column:span 4;grid-row:span 2}.film-cut:nth-child(4){grid-column:span 3;grid-row:span 2}.film-cut:nth-child(n+5){grid-column:span 3}.film-cut img{width:100%;height:100%;object-fit:cover}.film-cut span{position:absolute;bottom:0;left:0;right:0;padding:22px 12px 9px;background:linear-gradient(transparent,#14291cbd);color:white;text-align:left}
+@media(max-width:650px){.film-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.film-mosaic .film-cut{grid-column:span 1}.film-mosaic .film-cut:first-child{grid-column:span 2}.film-mosaic .film-cut:nth-child(4){grid-row:span 2}}
+.route-line path.route-travel{stroke:#51805c;stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round}
+.route-bus{position:absolute;pointer-events:none;width:clamp(46px,6vw,70px);transform:translate(-50%,-100%);filter:drop-shadow(0 2px 2px #23372644)}
+.route-bus svg{display:block;width:100%;height:auto}
+.route-toggle{padding:8px 16px;border:1px solid #809980;border-radius:20px;color:#274935;background:#f3f4e5}
+
+/* A transverse flute: one continuous lacquered tube beneath the fingering row. */
+.dizi {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  height: 108px;
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  align-items: center;
+  padding: 0 8% 0 37%;
+}
+.dizi::before {
+  content: '';
+  position: absolute;
+  inset: 38px 0 auto;
+  height: 32px;
+  z-index: -1;
+  border-radius: 5px 7px 7px 5px;
+  background:
+    repeating-linear-gradient(90deg,#403027 0 2px,#d2a667 2px 3px,#48342c 3px 5px,transparent 5px 100%) 0 0 / 13% 100% no-repeat,
+    linear-gradient(90deg,transparent 6%,#684b35 6% 6.7%,transparent 6.7% 31%,#634837 31% 32%,transparent 32% 94%,#594334 94% 95%,transparent 95%),
+    linear-gradient(#997034,#eacb82 18%,#f1db9d 31%,#cea55f 61%,#95713f 90%,#775732);
+  box-shadow: inset -4px 0 1px #674c32,0 9px 10px -7px #44372280;
+}
+.dizi-bore,.dizi-membrane,.dizi button i {
+  border-radius:50%;height:12px;width:15px;
+  background:radial-gradient(ellipse at 50% 90%,#6c492c,#332519 70%);
+  box-shadow:0 1px 1px #ffdfa2;
+}
+.dizi-bore,.dizi-membrane {position:absolute;top:48px;left:14%}
+.dizi-membrane {left:26%;background:repeating-linear-gradient(10deg,#ebd69f 0 1px,#dbbf80 1px 2px);border:1px solid #aa884f}
+.instrument .dizi button {position:relative;min-width:0;height:46px;padding:0;border:0;display:grid;place-items:center;background:transparent;color:#394939}
+.dizi button span {position:absolute;top:100%;font-size:12px}
+.dizi button.sounding i {background:#ffdf85;box-shadow:0 0 12px #e6a940}
+@media(max-width:650px){.dizi{padding-inline:32% 3%}}
+.station-frame{position:relative;margin:0;min-width:0;overflow:hidden;background:#21392d}
+.station-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.route-line path{vector-effect:non-scaling-stroke;stroke-width:1.5}
+.route-line path.route-travel{stroke:#46795c;stroke-width:2.5}
+.route-bus{width:clamp(42px,5vw,60px);transform:translate(-50%,-92%)}

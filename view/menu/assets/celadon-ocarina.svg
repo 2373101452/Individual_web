@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 208">
+ <defs>
+  <radialGradient id="glaze" cx=".38" cy=".24" r=".8"><stop stop-color="#c3ddca"/><stop offset=".3" stop-color="#94baa6"/><stop offset=".67" stop-color="#658f80"/><stop offset=".88" stop-color="#436e63"/><stop offset="1" stop-color="#34554d"/></radialGradient>
+  <linearGradient id="lip" x2=".8" y2="1"><stop stop-color="#ccd6b7"/><stop offset=".55" stop-color="#9eb8a2"/><stop offset="1" stop-color="#55776a"/></linearGradient>
+  <path id="body" d="M45 123Q74 79 129 65L95 31Q90 24 97 21L121 14Q127 12 133 17L188 52C251 35 333 44 369 82Q393 108 370 140C341 183 257 201 175 185Q110 172 59 162Q23 157 45 123Z"/>
+  <clipPath id="clip"><use href="#body"/></clipPath>
+  <filter id="grain"><feTurbulence baseFrequency=".58" numOctaves="3" seed="14"/></filter>
+ </defs>
+ <use href="#body" fill="url(#glaze)" stroke="#4d7568" stroke-width="1.3"/>
+ <g clip-path="url(#clip)"><path d="M37 139Q95 145 156 168T320 176" fill="none" stroke="#dfc593" stroke-width="4"/><path d="M36 145Q94 151 156 174T320 182" fill="none" stroke="#f0d8ad" stroke-width="1.6"/><rect width="420" height="208" filter="url(#grain)" opacity=".095"/></g>
+ <path d="M95 26l28-9 44 38-28 7z" fill="url(#lip)" opacity=".72"/><path d="M97 25l24-7" stroke="#39584f" stroke-width="3" stroke-linecap="round"/>
+ <path d="M215 54Q282 42 324 60" fill="none" stroke="#e7f2d9" opacity=".48" stroke-width="2.5" stroke-linecap="round"/>
+ <g fill="none" stroke="#e9d8b1" stroke-width="2" opacity=".88"><path d="M310 113q17-23 28-34m-18 23q-12-1-12-10 9 1 12 10zm6-8q10 1 14-6-9-2-14 6zm3-6q-7-5-5-12 7 4 5 12z"/></g>
+</svg>
