@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>随机决策转盘</title>
+<link rel="stylesheet" href="../css/navigation.css">
+<link rel="stylesheet" href="../css/theme.css?v=2c5a6f052f6f">
+<link rel="stylesheet" href="wheel.css?v=d0da444a9e73">
+</head>
+<body class="wheel-page">
+<header class="play-header"></header>
+<main class="wheel-layout">
+<section class="wheel-stage" aria-label="决策转盘">
+<div class="wheel-disc"><canvas id="wheel" width="800" height="800" aria-label="选项转盘"></canvas><span class="wheel-pointer" aria-hidden="true"></span><button id="spin">转一下</button></div>
+<p id="result" role="status" aria-live="polite">准备好了就转一下</p>
+</section>
+<section class="wheel-settings" aria-label="转盘设置">
+<div class="group-controls"><label>我的转盘<select id="groups"></select></label><button id="new-group">新建</button><button id="delete-group">删除</button></div>
+<label>转盘名称<input id="group-name" maxlength="40"></label>
+<label class="exclude-control"><input type="checkbox" id="weighted">加权抽取</label><p id="probability" role="status"></p><div class="options-heading"><span>选项</span><span>权重</span></div>
+<div id="options"></div>
+<button id="add-option">＋ 添加选项</button>
+<label class="exclude-control"><input type="checkbox" id="exclude">抽中后暂时排除</label>
+<div class="settings-footer"><button id="reset-exclusions">恢复全部选项</button><span id="save-state" role="status"></span></div>
+</section>
+</main>
+<script src="wheel.js?v=bc5844888a92"></script><script src="../js/navigation.js"></script>
+</body></html>

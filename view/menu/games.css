@@ -57,3 +57,34 @@
  .standalone-game .dice-bet-row{flex-wrap:wrap}
  .standalone-game .welfare-card{width:100%;max-width:100%}
 }
+.play-panel .go-cell:disabled { opacity:1; }
+.go-cell.white::after {
+  border:1.5px solid #596572;
+  background:radial-gradient(circle at 35% 28%,white 35%,#e9edf0 72%,#c0cad2);
+  box-shadow:0 1px 3px #22304070;
+}
+.go-cell[aria-current="step"]::before {
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:44%;
+  height:44%;
+  transform:translate(-50%,-50%);
+  z-index:2;
+  pointer-events:none;
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 10H18 M10 2V18' fill='none' stroke='%23983c36' stroke-width='2.5' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+.go-cell.black[aria-current="step"]::before { filter:brightness(0) invert(1); }
+.go-cell.winning::after {
+  animation:stone-edge-wave 2s linear infinite;
+}
+@keyframes stone-edge-wave {
+  0% { box-shadow:0 1px 3px #22304050,0 0 1px 0 rgba(100,164,174,.78); }
+  60% { box-shadow:0 1px 3px #22304050,0 0 4px 3px rgba(151,200,205,.39); }
+  100% { box-shadow:0 1px 3px #22304050,0 0 8px 6px rgba(215,238,239,0); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .go-cell.winning::after { animation:none; box-shadow:0 0 4px 2px #a0c7cb; }
+}
+.go-difficulty{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--text-muted)}.go-difficulty[hidden]{display:none}.go-difficulty select{padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)}
