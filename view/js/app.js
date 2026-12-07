@@ -175,6 +175,8 @@ function getFiltered(){
     );
   }
   arr = [...arr].sort((a,b)=>{
+    const usageDifference = getOpenCount(b) - getOpenCount(a);
+    if (usageDifference) return usageDifference;
     if(a.starred !== b.starred) return b.starred - a.starred;
     return b.updatedAt - a.updatedAt;
   });
@@ -194,7 +196,7 @@ function renderCard(l){
           '<span class="favicon-fallback" style="display:none">'+initial+'</span>',
         '</div>',
         '<div class="card-info">',
-          '<div class="card-name">'+escapeHtml(l.name)+'</div>',
+          '<div class="card-name">'+escapeHtml(l.name)+(getOpenCount(l)>0?' <small class="usage-count">打开 '+getOpenCount(l)+' 次</small>':'')+'</div>',
           '<div class="card-url"><a href="'+escapeHtml(normalizeUrl(l.url))+'" target="_blank" rel="noopener">'+escapeHtml(getDomain(l.url))+'</a></div>',
         '</div>',
         '<button class="del-btn" onclick="deleteLink(\''+l.id+'\')" title="删除">',
@@ -212,6 +214,7 @@ function renderCard(l){
       '<div class="card-foot">',
         '<div class="card-actions">',
           (l.creds&&l.creds.length ? '<button class="text-btn" onclick="showCreds(\''+l.id+'\')" title="查看账号">查看账号('+l.creds.length+')</button>' : ''),
+          '<button class="text-btn" onclick="showLinkQr(\''+l.id+'\')">二维码</button>',
           '<button class="text-btn" onclick="editLink(\''+l.id+'\')" title="编辑此地址">编辑</button>',
           '<button class="text-btn" onclick="copyUrl(\''+l.id+'\')" title="复制网址">复制网址</button>',
         '</div>',
@@ -490,6 +493,7 @@ function importLinks(data){
       var nextCreds = mergeCreds(currentCreds, incomingCreds);
       var changed = nextTags !== currentTags || JSON.stringify(nextCreds) !== JSON.stringify(currentCreds);
       if(!existing.desc && item.desc){ existing.desc = String(item.desc); changed = true; }
+      if(getOpenCount(item)>getOpenCount(existing)){ existing.openCount=getOpenCount(item); changed=true; }
       if(item.starred && !existing.starred){ existing.starred = true; changed = true; }
       existing.tags = nextTags;
       existing.creds = nextCreds;
@@ -502,7 +506,7 @@ function importLinks(data){
       return;
     }
     var link = {
-      id:genId(),
+      id:genId(), openCount:getOpenCount(item),
       name:String(item.name), url:String(item.url),
       type:TYPE_LABELS[item.type] ? item.type : 'other',
       tags:incomingTags, creds:incomingCreds, desc:String(item.desc||''),
@@ -533,7 +537,7 @@ function exportData(){
 function exportDataSafe(){
   if(links.length === 0){ toast('暂无数据可导出'); return; }
   var name = fileName('safe');
-  var clean = links.map(function(l){ return {id:l.id, name:l.name, url:l.url, type:l.type, tags:l.tags, desc:l.desc, starred:l.starred, createdAt:l.createdAt, updatedAt:l.updatedAt}; });
+  var clean = links.map(function(l){ return {id:l.id, name:l.name, url:l.url, type:l.type, tags:l.tags, desc:l.desc, starred:l.starred, openCount:getOpenCount(l), createdAt:l.createdAt, updatedAt:l.updatedAt}; });
   var blob = new Blob([JSON.stringify(clean, null, 2)], {type:'application/json'});
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
@@ -672,3 +676,60 @@ function seedIfEmpty(){
 seedIfEmpty();
 loadData();
 render();
+
+function getOpenCount(link) {
+  const count = Number(link.openCount);
+  return Number.isSafeInteger(count) && count > 0 ? count : 0;
+}
+
+let usageNeedsRender = false;
+function recordLinkOpening(event) {
+  if (event.type === 'auxclick' && event.button !== 1) return;
+  const anchor = event.target.closest('.card-url a');
+  if (!anchor) return;
+  const card = anchor.closest('.card[data-id]');
+  if (!card) return;
+  const link = links.find(item => item.id === card.dataset.id);
+  if (!link) return;
+  link.openCount = Math.min(Number.MAX_SAFE_INTEGER, getOpenCount(link) + 1);
+  saveData();
+  usageNeedsRender = true;
+  const name = card.querySelector('.card-name');
+  let badge = name.querySelector('.usage-count');
+  if (!badge) {
+    badge = document.createElement('small');
+    badge.className = 'usage-count';
+    name.append(' ', badge);
+  }
+  badge.textContent = '打开 ' + link.openCount + ' 次';
+}
+document.getElementById('list-container').addEventListener('click', recordLinkOpening);
+document.getElementById('list-container').addEventListener('auxclick', recordLinkOpening);
+window.addEventListener('focus', function() {
+  if (usageNeedsRender) {
+    usageNeedsRender = false;
+    render();
+  }
+});
+function showLinkQr(id) {
+  const link = links.find(item => item.id === id);
+  if (!link) return;
+  let dialog = document.getElementById('link-qr');
+  if (!dialog) {
+    dialog = document.createElement('dialog');
+    dialog.id = 'link-qr';
+    dialog.innerHTML = '<form method="dialog"><button class="qr-close" aria-label="关闭">×</button></form><h3></h3><div class="qr-code"></div><p></p>';
+    document.body.append(dialog);
+    dialog.addEventListener('click', event => { if(event.target === dialog) dialog.close(); });
+  }
+  dialog.querySelector('h3').textContent = link.name;
+  dialog.querySelector('p').textContent = normalizeUrl(link.url);
+  const code = dialog.querySelector('.qr-code');
+  code.replaceChildren();
+  dialog.showModal();
+  try {
+    new QRCode(code, {text:normalizeUrl(link.url),width:224,height:224,correctLevel:QRCode.CorrectLevel.M});
+  } catch (error) {
+    code.textContent = '无法生成二维码，网址可能过长。';
+  }
+}
