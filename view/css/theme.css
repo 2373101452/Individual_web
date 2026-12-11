@@ -58,7 +58,6 @@ button:active:not(:disabled),.btn:active,.menu-item:active { transform:translate
 .menu-item[href="theme.html"] .menu-title { color:white; font-size:clamp(24px,4vw,38px); }
 .menu-item[href="theme.html"] .menu-desc,.menu-item[href="theme.html"] .menu-arrow { color:#dfefdc; }
 .menu-item[href="theme.html"] .menu-icon { display:none; }
-.menu-item[href="cl.html"] .menu-icon { background:#dfedfc!important; color:#3f73a8!important; }
 .menu-item[href="dice.html"] .menu-icon { background:#fbe7d7!important; }
 .menu-item[href="gomoku.html"] .menu-icon { background:#dcece4!important; }
 .menu-item[href="poker.html"] .menu-icon { background:#ebe4f4!important; }
@@ -103,9 +102,6 @@ body:has(.page-container) .navbar { background:#183e37; color:white; }
 .tile-theme .showcase-copy>span { font:600 clamp(32px,5vw,70px)/1.12 Georgia,serif; letter-spacing:-.035em; opacity:1; }
 .tile-theme .showcase-action { background:#fff; border-radius:100px; color:#183429; padding:8px 15px; }
 .tile-theme .showcase-action span { width:auto; height:auto; border:none; margin-left:10px; }
-.tile-cl { background:#172431; color:#f3f8ff; }
-.tile-cl .showcase-art { border:2px solid #9dc9e4; border-radius:12px; transform:rotate(-7deg); background:linear-gradient(145deg,#557d99,#162939); box-shadow:4px 10px 18px #0005; }
-.tile-cl i:first-child { position:absolute; inset:30% 36%; background:#daeff9; clip-path:polygon(0 0,100% 50%,0 100%); }
 .tile-gomoku { background:#d9e5df; }
 .tile-gomoku .showcase-art { background:repeating-linear-gradient(90deg,transparent 0 18px,#799085 18px 19px),repeating-linear-gradient(0deg,transparent 0 18px,#799085 18px 19px); transform:rotate(-12deg); }
 .tile-gomoku i { position:absolute; inset:14px auto auto 26px; width:21px; height:21px; border-radius:50%; background:radial-gradient(circle at 35% 24%,#738078,#121d18 75%); box-shadow:2px 3px 4px #26362b50; }
@@ -124,3 +120,36 @@ body:has(.page-container) .navbar { background:#183e37; color:white; }
 .bookmark-home .card-name { letter-spacing:-.025em; }
 @media(max-width:930px){.showroom{grid-template-columns:repeat(2,minmax(0,1fr))}.showcase:not(.tile-theme){min-height:180px}}
 @media(max-width:550px){.showroom{gap:8px}.showcase{border-radius:12px;padding:14px}.showcase:not(.tile-theme){min-height:155px}.showcase-copy strong{font-size:18px}.tile-theme strong{font-size:12px}.showcase-copy>span{font-size:11px}.showcase-art{scale:.68;transform-origin:right bottom}.showcase-action span{width:24px;height:24px}.tile-theme{min-height:210px;padding:20px}}
+
+/* Three game entries below the theme cover. */
+.showroom { grid-template-columns: repeat(3,minmax(0,1fr)); }
+@media(max-width:930px){.showroom{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-poker{grid-column:1/-1}}
+#link-qr{width:min(340px,calc(100% - 32px));border:1px solid var(--border);border-radius:18px;padding:24px;background:var(--surface);color:var(--text)}#link-qr::backdrop{background:#14231e88}#link-qr h3{margin:0 30px 20px 0;overflow-wrap:anywhere}#link-qr p{font-size:12px;overflow-wrap:anywhere;margin-top:16px}#link-qr .qr-code{width:224px;max-width:100%;margin:auto}#link-qr canvas,#link-qr img{max-width:100%;height:auto}.qr-close{position:absolute;right:14px;top:12px;border:0;background:transparent;font-size:25px;color:inherit}.card-actions{flex-wrap:wrap}
+.usage-count{display:inline-block;font-size:10px;font-weight:400;color:var(--text-muted);white-space:nowrap;margin-left:5px}
+/* The modal and QR image are both centred, including narrow screens. */
+#link-qr {
+  position:fixed;
+  inset:0;
+  margin:auto;
+  max-height:calc(100dvh - 32px);
+  box-sizing:border-box;
+  overflow:auto;
+  text-align:center;
+}
+#link-qr h3 {margin:12px 0 20px;padding-inline:12px}
+#link-qr .qr-code {
+  width:248px;
+  max-width:100%;
+  padding:12px;
+  box-sizing:border-box;
+  margin-inline:auto;
+  background:#fff;
+  color:#273345;
+  border-radius:8px;
+}
+#link-qr canvas,#link-qr img {margin-inline:auto}
+.tile-wheel{background:#dfe8f5;color:#304968}
+.tile-wheel .showcase-art{width:94px;height:94px;right:12%;border-radius:50%;border:5px solid #fff;background:conic-gradient(#7ba78b 0 60deg,#f1c28d 60deg 120deg,#9cb8da 120deg 180deg,#c8afd5 180deg 240deg,#e5aeb3 240deg 300deg,#ced28e 300deg);box-shadow:3px 7px 16px #2d4c6a22}
+.tile-wheel .showcase-art:after{content:'';position:absolute;width:20px;height:20px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#fff}
+.showroom{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:930px){.showroom{grid-template-columns:repeat(2,minmax(0,1fr))}.showroom .tile-poker{grid-column:auto}}
